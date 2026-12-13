@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Spin Wheel</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="panel">
+    <div class="panel-head">
+      <h1 class="title"><span class="dot"></span>Spin Wheel</h1>
+      <button id="sound" class="sound-btn" type="button" aria-label="Suara">&#128266;</button>
+    </div>
+
+    <form id="form" class="add-row" autocomplete="off">
+      <input id="nameInput" type="text" placeholder="Tambah nama…" maxlength="40" aria-label="Nama" />
+      <button type="submit" class="add-btn" aria-label="Tambah">+</button>
+    </form>
+
+    <ul id="names" class="names"></ul>
+    <div id="empty" class="empty">Belum ada nama.</div>
+
+    <div class="panel-foot">
+      <span id="count" class="count">0 nama</span>
+      <button id="clear" class="ghost" type="button">Kosongkan</button>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <div class="wheel-wrap" id="wrap">
+      <div class="pointer" aria-hidden="true"></div>
+      <canvas id="wheel" aria-label="Roda putar"></canvas>
+      <button id="spin" class="spin" type="button">PUTAR</button>
+    </div>
+  </main>
+</div>
+
+<canvas id="fx"></canvas>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="winner">
+    <p class="eyebrow">Pemenang</p>
+    <h2 id="winner" class="winner">—</h2>
+    <div class="modal-actions">
+      <button id="again" class="primary" type="button">Putar lagi</button>
+      <button id="removeWinner" class="ghost" type="button">Hapus nama</button>
+      <button id="close" class="icon" type="button" aria-label="Tutup">&times;</button>
+    </div>
+  </div>
+</div>
+
+<script src="sound.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
